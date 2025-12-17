@@ -1,0 +1,7 @@
+CUDA toolset not found時の対応
+https://zenn.dev/fehde/articles/9f75cf56f25f4a
+
+buildできない＝VCのバージョンが高すぎるかも
+
+Visual Studio,CUDA Toolkit,cuDNNについてわかりやすい解説＆導入法：
+https://note.com/hcanadli12345/n/nb8cf59ca2596#e7f12e6b-7531-4a96-a380-e305af701ac4

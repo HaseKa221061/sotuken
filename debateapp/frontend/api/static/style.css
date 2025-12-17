@@ -1,0 +1,55 @@
+/* 全体レイアウト */
+body {
+  font-family: "ヒラギノ角ゴ ProN", "メイリオ", sans-serif;
+  background: #f5f7fa;
+  text-align: center;
+  padding: 50px;
+}
+
+/* タイトル */
+h1 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+/* ボタンスタイル */
+button {
+  background: #4CAF50;
+  color: white;
+  font-size: 18px;
+  padding: 12px 25px;
+  margin: 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* ホバー時のボタン */
+button:hover {
+  background: #45a049;
+}
+
+/* 停止ボタンを赤に */
+button:nth-of-type(2) {
+  background: #e74c3c;
+}
+button:nth-of-type(2):hover {
+  background: #c0392b;
+}
+
+/* 結果表示ボックス */
+#resultBox {
+  background: #fff;
+  width: 60%;
+  margin: 30px auto 0;
+  padding: 20px;
+  min-height: 120px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  text-align: left;
+  font-size: 18px;
+  line-height: 1.6;
+}

@@ -1,0 +1,106 @@
+実行したコマンド：
+cmake -B build -DGGML_CUDA=1
+
+######### 以下エラー文 #########################################
+
+
+CMake Error at C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:928 (message):
+  Compiling the CUDA compiler identification source file
+  "CMakeCUDACompilerId.cu" failed.
+
+  Compiler:
+
+  Build flags:
+
+  Id flags: --keep;--keep-dir;tmp -v
+
+
+
+  The output was:
+
+  1
+
+  MSBuild のバージョン 17.14.23+b0019275e (.NET Framework)
+
+  2025/12/15 9:22:31 にビルドを開始しました。
+
+
+
+  ノード 1 上のプロジェクト
+  "C:\Users\221061\whisper.cpp(GPU)\whisper.cpp\build\CMakeFiles\4.2.0\CompilerIdCUDA\CompilerIdCUDA.vcxproj"
+  (既定のターゲット)。
+
+  PrepareForBuild:
+
+    ディレクトリ "Debug\" を作成しています。
+    構造化出力が有効になっています。コンパイラ診断の書式設定にはエラー階層が反映されます。詳細については、https://aka.ms/cpp/structured-output を参照してください。
+    ディレクトリ "Debug\CompilerIdCUDA.tlog\" を作成しています。
+
+  InitializeBuildStatus:
+
+    "AlwaysCreate" が指定されたため "Debug\CompilerIdCUDA.tlog\unsuccessfulbuild" を作成しています。
+    "Debug\CompilerIdCUDA.tlog\unsuccessfulbuild" のタッチ タスクを実行しています。
+
+  AddCudaCompileDeps:
+
+    C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe /E /nologo /showIncludes /TP /D__CUDACC__ /D__CUDACC_VER_MAJOR__=12 /D__CUDACC_VER_MINOR__=0 /D_MBCS /Iinclude /Ibin /Iinclude /I. /FIcuda_runtime.h /c C:\Users\221061\whisper.cpp(GPU)\whisper.cpp\build\CMakeFiles\4.2.0\CompilerIdCUDA\CMakeCUDACompilerId.cu
+
+  C:\Program Files (x86)\Microsoft Visual
+  Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\BuildCustomizations\CUDA
+  12.0.targets(606,9): error : The CUDA Toolkit v12.0 directory '' does not
+  exist.  Please verify the CUDA Toolkit is installed properly or define the
+  CudaToolkitDir property to resolve this error.
+  [C:\Users\221061\whisper.cpp(GPU)\whisper.cpp\build\CMakeFiles\4.2.0\CompilerIdCUDA\CompilerIdCUDA.vcxproj]
+
+  プロジェクト
+  "C:\Users\221061\whisper.cpp(GPU)\whisper.cpp\build\CMakeFiles\4.2.0\CompilerIdCUDA\CompilerIdCUDA.vcxproj"
+  (既定のターゲット) のビルドが終了しました -- 失敗。
+
+
+
+  ビルドに失敗しました。
+
+
+
+
+  "C:\Users\221061\whisper.cpp(GPU)\whisper.cpp\build\CMakeFiles\4.2.0\CompilerIdCUDA\CompilerIdCUDA.vcxproj"
+  (既定のターゲット) (1) ->
+
+  (ValidateCudaBuild ターゲット) ->
+
+    C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\BuildCustomizations\CUDA 12.0.targets(606,9): error : The CUDA Toolkit v12.0 directory '' does not exist.  Please verify the CUDA Toolkit is installed properly or define the CudaToolkitDir property to resolve this error. [C:\Users\221061\whisper.cpp(GPU)\whisper.cpp\build\CMakeFiles\4.2.0\CompilerIdCUDA\CompilerIdCUDA.vcxproj]
+
+
+
+      0 個の警告
+      1 エラー
+
+
+
+  経過時間 00:00:00.30
+
+
+
+
+
+Call Stack (most recent call first):
+  C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)
+  C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCompilerId.cmake:53 (__determine_compiler_id_test)
+  C:/Program Files/CMake/share/cmake-4.2/Modules/CMakeDetermineCUDACompiler.cmake:163 (CMAKE_DETERMINE_COMPILER_ID)
+  ggml/src/ggml-cuda/CMakeLists.txt:41 (enable_language)
+
+
+############ 原因分析 ##########################
+
+--結果--
+Visual Studio環境のCUDA targetが正しいものでなかった
+
+C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Microsoft\VC\v170\BuildCustomizations
+に入っているファイルに
+CUDA 12.0.props
+CUDA 12.0.targets
+CUDA 12.0.xml
+が入っていた(この時点のCUDAは12.4)
+
+
+
